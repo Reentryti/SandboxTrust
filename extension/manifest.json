@@ -1,0 +1,37 @@
+{
+    "manifest_version": 3,
+    "name": "secure_js_box",
+    "description": "This extension run Js script on sandbox on a security purpose",
+    "version": "1.0",
+    "permissions": [
+        "storage",
+        "scripting",
+        "webRequest",
+        "webRequestBlocking",
+        "urls"
+    ],
+    "icons": {
+        "16": "icons/min_icon.png",
+        "32": "icons/mid_icon.png",
+        "64": "icons/max_icon.png"
+    },
+    "action": {
+        "default_title": "extension_name",
+        "default_popup": "popup/popup.html",
+        "default_icon": "icons/min_icon.png"
+    },
+    "background": {
+        "service_worker": "background.js"
+    },
+    "content-scripts": [
+        {
+            "matches": [
+                "urls"
+            ],
+            "js:": [
+                "content/intercept.js"
+            ],
+            "run_at": "document_start"
+        }
+    ]
+}
